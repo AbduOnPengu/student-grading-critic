@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(rubric/**)",
+      "Read(submissions/**)",
+      "Read(work/**)",
+      "Read(grades/**)",
+      "Edit(work/**)",
+      "Edit(grades/*_grade.md)",
+      "Bash(py -3 .claude/hooks/check_grade.py*)",
+      "Bash(py -3 .claude/hooks/validate_schema.py*)"
+    ],
+    "ask": [
+      "Edit(grades/final/**)",
+      "Bash(git push:*)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Edit(rubric/**)",
+      "Edit(submissions/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 .claude/hooks/block_rm.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py -3 .claude/hooks/check_grade.py"
+          },
+          {
+            "type": "command",
+            "command": "py -3 .claude/hooks/validate_schema.py"
+          }
+        ]
+      }
+    ]
+  }
+}

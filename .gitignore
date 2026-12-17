@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets (never commit)
+.env*
+
+# Too large for GitHub (over 100 MB); the video is embedded in the .pptx
+demo.mp4
+
+# Local Claude settings
+.claude/settings.local.json
